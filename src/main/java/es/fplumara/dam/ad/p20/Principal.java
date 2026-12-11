@@ -7,6 +7,7 @@ import jakarta.persistence.EntityTransaction;
 import jakarta.persistence.Persistence;
 
 import java.time.LocalDate;
+import java.util.List;
 
 public class Principal {
 
@@ -21,6 +22,9 @@ public class Principal {
             buscar(em, 99L);
             insertar(em);
             actualizarPresupuesto(em, 5L, 310.0);
+            borrar(em, 3L);
+            buscar(em, 3L);
+            listar(em);
         }
     }
     private static void buscar(EntityManager em, Long id) {
@@ -53,5 +57,22 @@ public class Principal {
     }
 
     //Paso 7
+    private static void borrar(EntityManager em, Long id) {
+        EntityTransaction tx = em.getTransaction();
+        tx.begin();
+        Moto moto = em.find(Moto.class, id);
+        em.remove(moto);
+        tx.commit();
+        System.out.println("Moto borrada: " + moto.getMatricula());
+    }
+
+    //Paso 8
+    private static void listar(EntityManager em) {
+        List<Moto> motos = em.createQuery("select m from Moto m order by m.id, Moto.class").getResultList();
+        System.out.println("Motos en el garaje: " + motos);
+        for  (Moto moto : motos) {
+            System.out.println(moto);
+        }
+    }
 }
 
