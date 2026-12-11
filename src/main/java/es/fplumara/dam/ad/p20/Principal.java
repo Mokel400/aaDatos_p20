@@ -3,7 +3,11 @@ package es.fplumara.dam.ad.p20;
 import es.fplumara.dam.ad.p20.modelo.Moto;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
+import jakarta.persistence.EntityTransaction;
 import jakarta.persistence.Persistence;
+
+import java.time.LocalDate;
+
 public class Principal {
 
     public static void main(String[] args) {
@@ -15,6 +19,8 @@ public class Principal {
             System.out.println("Conectado al Garaje Rueda Libre");
             buscar(em, 1L);
             buscar(em, 99L);
+            insertar(em);
+            actualizarPresupuesto(em, 5L, 310.0);
         }
     }
     private static void buscar(EntityManager em, Long id) {
@@ -25,5 +31,27 @@ public class Principal {
             System.out.println("Encontrada: " + moto);
         }
     }
+
+    //Paso 5
+    private static void insertar(EntityManager em){
+        Moto nueva = new Moto("7314 LDF", "Kalima", "Scooter 125", 125, "Nadia Ouali", LocalDate.of(2026, 12, 2), 95.0);
+        EntityTransaction tx = em.getTransaction();
+        tx.begin();
+        em.persist(nueva);
+        tx.commit();
+        System.out.println("Moto registrada con id " + nueva.getId() + ": " + nueva);
+    }
+
+    //Paso 6
+    private static void actualizarPresupuesto(EntityManager em, long id, double nuevoPresupuesto) {
+        EntityTransaction tx = em.getTransaction();
+        tx.begin();
+        Moto moto = em.find(Moto.class, id);
+        moto.setPresupuesto(nuevoPresupuesto);
+        tx.commit();
+        System.out.println("Presupuesto actualizado: " + moto);
+    }
+
+    //Paso 7
 }
 
